@@ -5,10 +5,23 @@ generation and listing voices. Keeping it on urllib means the hooks start fast
 and there is one dependency fewer to install.
 """
 import json
+import ssl
 import urllib.error
 import urllib.request
 
 API = "https://api.elevenlabs.io/v1"
+
+
+def _ssl_context():
+    """python.org builds of Python ship without CA certificates; certifi fills the gap."""
+    try:
+        import certifi
+        return ssl.create_default_context(cafile=certifi.where())
+    except ImportError:
+        return ssl.create_default_context()
+
+
+SSL = _ssl_context()
 
 
 class ElevenLabsError(Exception):
@@ -30,7 +43,7 @@ def _request(method: str, path: str, key: str, body=None, query: str = ""):
         "Content-Type": "application/json",
     })
     try:
-        return urllib.request.urlopen(req, timeout=30)
+        return urllib.request.urlopen(req, timeout=30, context=SSL)
     except urllib.error.HTTPError as e:
         raise _explain(e) from None
     except urllib.error.URLError as e:

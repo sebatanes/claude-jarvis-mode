@@ -20,7 +20,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from jarvis_mode.config import ROOT, api_key, load_config  # noqa: E402
-from jarvis_mode.eleven import ElevenLabsError, stream_speech  # noqa: E402
+from jarvis_mode.eleven import SSL, ElevenLabsError, stream_speech  # noqa: E402
 
 MODELS = ["eleven_flash_v2_5", "eleven_turbo_v2_5", "eleven_multilingual_v2"]
 # Credits per character. Flash and Turbo cost half on most plans; check your plan.
@@ -43,7 +43,7 @@ async def _run_ws(text: str, cfg: dict, key: str):
            f"?model_id={cfg['model_id']}&output_format={cfg['output_format']}")
     t0 = time.perf_counter()
     first = None
-    async with websockets.connect(url, additional_headers={"xi-api-key": key}) as ws:
+    async with websockets.connect(url, additional_headers={"xi-api-key": key}, ssl=SSL) as ws:
         await ws.send(json.dumps({"text": " ", "voice_settings": {
             "stability": cfg["stability"], "similarity_boost": cfg["similarity_boost"]}}))
         await ws.send(json.dumps({"text": text + " ", "flush": True}))
