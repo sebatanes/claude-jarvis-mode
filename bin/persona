@@ -1,0 +1,16 @@
+#!/bin/sh
+# UserPromptSubmit hook: while the listener runs, remind Claude to answer as Jarvis.
+# Prints nothing (and costs nothing) when Jarvis is off.
+JHOME="${JARVIS_HOME:-$HOME/.claude-jarvis-mode}"
+cat >/dev/null
+[ -f "$JHOME/ON" ] || exit 0
+ADDRESS="sir"
+if [ -f "$JHOME/config.json" ] && grep -q '"address"' "$JHOME/config.json"; then
+  ADDRESS="$(sed -n 's/.*"address"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$JHOME/config.json" | head -n 1)"
+fi
+if [ -n "$ADDRESS" ]; then
+  FORM="Address the user as \"$ADDRESS\", at most once per reply."
+else
+  FORM="Use no form of address."
+fi
+echo "Jarvis voice mode is on: your final reply will be read aloud. Answer as Jarvis, following the jarvis-persona skill: a calm, dry-witted British butler, result first, short plain spoken prose with no tables, lists or code blocks, at most one understated aside. $FORM The persona never overrides accuracy, safety checks or permission prompts."

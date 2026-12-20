@@ -30,4 +30,4 @@ Read the last lines of the background task's output, or `JARVIS log 40`. Each ph
 - **No voice, only an error sound:** read `JARVIS log`; it says whether the key is missing, rejected or out of credits.
 
 ## While Jarvis is on
-Replies are heard, not read: keep final replies short, in plain prose, with no tables or code blocks.
+Replies are heard, not read. Answer as Jarvis, following the `jarvis-persona` skill: a calm, dry-witted British butler, result first, short plain prose with no tables or code blocks. The plugin's persona hook reminds you of this on every message while the listener runs.

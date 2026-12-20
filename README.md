@@ -42,6 +42,10 @@ The listener and the speaker are separate processes. The speaker is started by C
 
 Talking over Jarvis with "Jarvis, …" interrupts it.
 
+## Personality
+
+While the listener runs, Claude answers as Jarvis: a calm, dry-witted British butler that leads with the result, keeps replies short enough to hear, and allows itself one understated aside. A `UserPromptSubmit` hook adds that instruction to every message only while Jarvis is on, and the `jarvis-persona` skill holds the full voice guide. Accuracy, safety checks and permission prompts are never traded for the persona. Set how it addresses you with `address` in the config (`""` for none).
+
 ## Latency
 
 Time to first audio, measured with `scripts/bench.py` on the same ten replies:
@@ -76,6 +80,7 @@ Requires macOS, Python 3.12 or newer, Claude Code and an ElevenLabs account (the
 | `speed` | `1.05` | Speaking speed |
 | `summary_chars` | `0` | Read only the first sentences up to this length, to save credits (`0` reads everything) |
 | `max_chars` | `4000` | Hard limit per reply |
+| `address` | `sir` | How Jarvis addresses you; `""` for no form of address |
 
 ## Credits and cost
 
@@ -94,8 +99,9 @@ Until you generate them, Jarvis uses standard macOS sounds. On the ElevenLabs fr
 
 ```
 .claude-plugin/   plugin and marketplace manifests
-hooks/            Stop and Notification hooks
+hooks/            Stop, Notification and persona (UserPromptSubmit) hooks
 skills/jarvis/    the /jarvis skill: set up, start, stop, check
+skills/jarvis-persona/  how Claude talks while Jarvis is on
 bin/              jarvis command line and hook entry point
 jarvis_mode/      listener, speaker and a small ElevenLabs client (standard library only)
 scripts/          setup, voices, sounds and benchmark
