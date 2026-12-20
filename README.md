@@ -4,6 +4,8 @@
 
 > Unofficial community project. It is not made or endorsed by Anthropic or ElevenLabs.
 
+> **No ElevenLabs account?** The [`edge-tts` branch](https://github.com/sebatanes/claude-jarvis-mode/tree/edge-tts) reads replies with free Microsoft Edge voices: no key, no credits. The voices sound less natural and start about one to two seconds after the reply. Install it with `/plugin marketplace add sebatanes/claude-jarvis-mode#edge-tts`.
+
 <!-- TODO: 30-second demo GIF or video -->
 
 ## What it does
