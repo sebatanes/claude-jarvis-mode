@@ -1,0 +1,10 @@
+Done. The tests pass and the build is green.
+I've fixed the null check in the login handler. The crash came from reading the session before it was created, so I moved the check above it.
+Three files changed: the router, its tests and the README. Shall I commit them?
+I couldn't find a function called parse_invoice anywhere in the project. Did you mean parse_receipt in the billing module?
+The deploy failed at the migration step. The new column is not nullable but existing rows have no value for it. I'd add a default of zero and run it again.
+Right, the dependency is now upgraded to version four. Two deprecation warnings remain, both in old test helpers, and neither affects behaviour.
+I need your permission to run the database migration. Say yes or no.
+Here is the short version: the slow page makes forty separate queries for the same list. Batching them into one should bring it from three seconds to well under half a second.
+I've renamed the colour tokens to match the design system and updated every component that used the old names. Nothing else changed.
+That's everything for today. The branch is pushed, the pull request is open, and the summary of what changed is in its description.
