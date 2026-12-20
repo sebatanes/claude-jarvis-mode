@@ -1,0 +1,14 @@
+{
+  "name": "claude-jarvis-mode",
+  "owner": {
+    "name": "sebatanes",
+    "url": "https://github.com/sebatanes"
+  },
+  "plugins": [
+    {
+      "name": "claude-jarvis-mode",
+      "source": "./",
+      "description": "Hands-free Claude Code: talk to it with a wake word and hear its replies in a British ElevenLabs voice."
+    }
+  ]
+}
