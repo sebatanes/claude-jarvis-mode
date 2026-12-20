@@ -1,0 +1,10 @@
+#!/bin/sh
+# Entry point for the Claude Code hooks. Exits straight away (and silently)
+# unless the listener is running, so it costs nothing when Jarvis is off.
+JHOME="${JARVIS_HOME:-$HOME/.claude-jarvis-mode}"
+if [ ! -f "$JHOME/ON" ] || [ ! -x "$JHOME/venv/bin/python" ]; then
+  cat >/dev/null
+  exit 0
+fi
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+PYTHONPATH="$ROOT" exec "$JHOME/venv/bin/python" -m jarvis_mode.speaker "$@"

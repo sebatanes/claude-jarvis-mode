@@ -1,0 +1,64 @@
+#!/bin/sh
+# claude-jarvis-mode command line.
+#   jarvis setup        create the virtual environment and the config folder
+#   jarvis start        listen to the microphone (foreground; Ctrl+C to quit)
+#   jarvis stop         stop the listener and any speech
+#   jarvis status       is it running? is the API key set?
+#   jarvis say "text"   read a sentence aloud with ElevenLabs
+#   jarvis voices       list British voices available to your account
+#   jarvis log          show the last lines of the log
+set -e
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+JHOME="${JARVIS_HOME:-$HOME/.claude-jarvis-mode}"
+PY="$JHOME/venv/bin/python"
+export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"
+
+need_venv() {
+  if [ ! -x "$PY" ]; then
+    echo "Not set up yet. Run: $ROOT/bin/jarvis setup" >&2
+    exit 1
+  fi
+}
+
+case "$1" in
+  setup)
+    exec "$ROOT/scripts/setup.sh"
+    ;;
+  start)
+    need_venv
+    if pgrep -f "jarvis_mode.listener" >/dev/null; then
+      echo "Jarvis is already listening."
+      exit 0
+    fi
+    exec "$PY" -u -m jarvis_mode.listener
+    ;;
+  stop)
+    pkill -f "jarvis_mode.listener" 2>/dev/null || true
+    [ -x "$PY" ] && "$PY" -m jarvis_mode.speaker stop || true
+    rm -f "$JHOME/ON"
+    echo "Jarvis stopped."
+    ;;
+  status)
+    if pgrep -f "jarvis_mode.listener" >/dev/null; then echo "Listener: running"; else echo "Listener: stopped"; fi
+    if [ -n "$ELEVENLABS_API_KEY" ] || grep -qE '^ELEVENLABS_API_KEY=.+' "$JHOME/.env" 2>/dev/null; then
+      echo "API key: set"
+    else
+      echo "API key: missing (add it to $JHOME/.env)"
+    fi
+    ;;
+  say)
+    need_venv
+    shift
+    exec "$PY" -m jarvis_mode.speaker say "$@"
+    ;;
+  voices)
+    need_venv
+    exec "$PY" "$ROOT/scripts/voices.py"
+    ;;
+  log)
+    tail -n "${2:-30}" "$JHOME/jarvis.log" 2>/dev/null || echo "No log yet."
+    ;;
+  *)
+    sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'
+    ;;
+esac
