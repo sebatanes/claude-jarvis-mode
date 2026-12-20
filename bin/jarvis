@@ -4,8 +4,8 @@
 #   jarvis start        listen to the microphone (foreground; Ctrl+C to quit)
 #   jarvis stop         stop the listener and any speech
 #   jarvis status       is it running? is the API key set?
-#   jarvis say "text"   read a sentence aloud with ElevenLabs
-#   jarvis voices       list British voices available to your account
+#   jarvis say "text"   read a sentence aloud
+#   jarvis voices       list British voices for the engine in use
 #   jarvis log          show the last lines of the log
 set -e
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -40,10 +40,16 @@ case "$1" in
     ;;
   status)
     if pgrep -f "jarvis_mode.listener" >/dev/null; then echo "Listener: running"; else echo "Listener: stopped"; fi
-    if [ -n "$ELEVENLABS_API_KEY" ] || grep -qE '^ELEVENLABS_API_KEY=.+' "$JHOME/.env" 2>/dev/null; then
-      echo "API key: set"
+    TTS="$( [ -x "$PY" ] && "$PY" -c 'from jarvis_mode.config import load_config; print(load_config().get("tts", "edge"))' 2>/dev/null || echo edge)"
+    if [ "$TTS" = "elevenlabs" ]; then
+      echo "Voice: ElevenLabs"
+      if [ -n "$ELEVENLABS_API_KEY" ] || grep -qE '^ELEVENLABS_API_KEY=.+' "$JHOME/.env" 2>/dev/null; then
+        echo "API key: set"
+      else
+        echo "API key: missing (add it to $JHOME/.env)"
+      fi
     else
-      echo "API key: missing (add it to $JHOME/.env)"
+      echo "Voice: edge-tts (free, no key needed)"
     fi
     ;;
   say)

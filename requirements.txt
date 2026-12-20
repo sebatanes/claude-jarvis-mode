@@ -2,5 +2,6 @@ numpy>=2.0
 sounddevice>=0.5
 faster-whisper>=1.2
 certifi
+edge-tts>=7.0
 # Only needed for the WebSocket run of scripts/bench.py
 websockets>=13

@@ -165,7 +165,7 @@ def main():
     from faster_whisper import WhisperModel
     from faster_whisper.vad import get_vad_model
 
-    if not api_key():
+    if load_config().get("tts", "edge") == "elevenlabs" and not api_key():
         log("Warning: no ElevenLabs API key in", os.path.join(HOME, ".env"), "- replies will not be read aloud.")
 
     log(f"Loading Whisper ({CFG['whisper_model']})…")

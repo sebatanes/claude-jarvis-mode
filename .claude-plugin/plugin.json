@@ -1,7 +1,7 @@
 {
   "name": "claude-jarvis-mode",
   "version": "0.1.0",
-  "description": "Hands-free Claude Code: talk to it with a wake word and hear its replies in a British ElevenLabs voice.",
+  "description": "Hands-free Claude Code: talk to it with a wake word and hear its replies in a free British Edge voice (ElevenLabs optional).",
   "author": {
     "name": "sebatanes",
     "url": "https://github.com/sebatanes"

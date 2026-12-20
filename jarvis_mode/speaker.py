@@ -1,4 +1,4 @@
-"""Reads Claude Code's replies aloud with ElevenLabs, streaming the audio.
+"""Reads Claude Code's replies aloud, streaming the audio: free Edge voices by default, ElevenLabs if configured.
 
 Usage:
   speaker.py hook-stop      (Stop hook: reads the final reply; JSON on stdin)
@@ -23,6 +23,8 @@ if __package__ in (None, ""):
 
 from . import sounds
 from .config import LAST, ON, PIDFILE, api_key, load_config, log
+from .edge import EdgeError
+from .edge import play as play_edge
 from .eleven import ElevenLabsError, sample_rate, stream_speech
 
 CFG = load_config()
@@ -81,6 +83,8 @@ def stop():
 
 def _play(text: str) -> float:
     """Stream `text` to the speakers. Returns seconds until the first audio."""
+    if CFG.get("tts", "edge") != "elevenlabs":
+        return play_edge(text, CFG)
     import sounddevice as sd
 
     fmt = CFG.get("output_format", "pcm_22050")
@@ -115,7 +119,7 @@ def say(text: str):
     try:
         ttfa = _play(text)
         log(f"[voice] {len(text)} chars, first audio after {ttfa * 1000:.0f} ms")
-    except ElevenLabsError as e:
+    except (ElevenLabsError, EdgeError) as e:
         log(f"[voice] error: {e}")
         sounds.play("error", wait=True)
     finally:

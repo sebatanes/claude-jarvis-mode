@@ -1,6 +1,6 @@
 #!/bin/sh
 # Creates ~/.claude-jarvis-mode with a virtual environment, a config file and
-# an empty .env for your ElevenLabs key. Safe to run again: it never overwrites
+# an empty .env (only needed if you switch to ElevenLabs voices). Safe to run again: it never overwrites
 # your config or key.
 set -e
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -31,7 +31,7 @@ fi
 
 echo
 echo "Done. Next steps:"
-echo "  1. Paste your ElevenLabs key into $JHOME/.env"
-echo "  2. Optional: set your microphone and app in $JHOME/config.json"
+echo "  1. Optional: set your microphone and app in $JHOME/config.json"
+echo "  2. Voices are free Edge voices; for ElevenLabs set \"tts\": \"elevenlabs\" and paste your key into $JHOME/.env"
 echo "  3. Test the voice:  $ROOT/bin/jarvis say \"Good evening. All systems are online.\""
 echo "  4. Start listening: $ROOT/bin/jarvis start"

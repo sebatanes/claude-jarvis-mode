@@ -1,14 +1,23 @@
-"""List the British voices your ElevenLabs account can use, to pick a voice_id."""
+"""List British voices for the engine in use: Edge (edge_voice) or ElevenLabs (voice_id)."""
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from jarvis_mode.config import api_key  # noqa: E402
+from jarvis_mode.config import api_key, load_config  # noqa: E402
 from jarvis_mode.eleven import ElevenLabsError, voices  # noqa: E402
 
 
+def edge_main():
+    from jarvis_mode import edge
+    for v in edge.voices("en-GB"):
+        print(f"{v['ShortName']:<24} {v.get('Gender', ''):<7} {', '.join(v.get('VoiceTag', {}).get('VoicePersonalities', []))}")
+    print('\nSet one as "edge_voice" in ~/.claude-jarvis-mode/config.json')
+
+
 def main():
+    if load_config().get("tts", "edge") != "elevenlabs":
+        return edge_main()
     try:
         found = voices(api_key())
     except ElevenLabsError as e:

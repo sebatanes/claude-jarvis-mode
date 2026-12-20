@@ -8,6 +8,11 @@
   "max_seconds": 12,
   "dictation_timeout": 120,
 
+  "tts": "edge",
+  "edge_voice": "en-GB-OliverNeural",
+  "edge_rate": "+5%",
+  "edge_pitch": "+0Hz",
+
   "voice_id": "onwK4e9ZLuTAKqWW03F9",
   "model_id": "eleven_flash_v2_5",
   "output_format": "pcm_22050",
