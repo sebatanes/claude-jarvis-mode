@@ -1,0 +1,19 @@
+{
+  "app": "Cursor",
+  "input_device": "",
+  "language": "en",
+  "whisper_model": "small",
+  "wake_words": ["jarvis", "jarvys", "javis", "jervis", "jarvi", "travis", "service"],
+  "silence_seconds": 1.1,
+  "max_seconds": 12,
+  "dictation_timeout": 120,
+
+  "voice_id": "onwK4e9ZLuTAKqWW03F9",
+  "model_id": "eleven_flash_v2_5",
+  "output_format": "pcm_22050",
+  "stability": 0.5,
+  "similarity_boost": 0.75,
+  "speed": 1.05,
+  "max_chars": 4000,
+  "summary_chars": 0
+}

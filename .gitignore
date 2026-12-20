@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+config.json
+bench/results*.csv
+assets/sounds/candidates/
+.DS_Store
